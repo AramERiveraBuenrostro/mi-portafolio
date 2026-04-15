@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creador de Horarios IA</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="contenedor">
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> Creador de Horarios con IA</h1>
+            <p>Organiza tus materias - Recomendaciones inteligentes de profesores</p>
+        </header>
+        
+        <div class="principal">
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="columna">
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Agregar Grupo</h3>
+                    
+                    <div class="form-grupo">
+                        <input type="text" id="grupo" placeholder="Grupo (ej: 6CM11)" class="input">
+                        <input type="text" id="asignatura" placeholder="Asignatura" class="input">
+                        <input type="text" id="profesor" placeholder="Profesor" class="input">
+                    </div>
+                    
+                    <h4>📅 Horarios</h4>
+                    <div id="horarios-lista">
+                        <div class="horario-fila">
+                            <select class="select-dia">
+                                <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+                                <option>Jueves</option><option>Viernes</option>
+                            </select>
+                            <input type="time" class="hora-inicio" value="08:00">
+                            <input type="time" class="hora-fin" value="10:00">
+                            <button type="button" class="btn-eliminar-horario" disabled>🗑</button>
+                        </div>
+                    </div>
+                    
+                    <button id="agregarHorario" class="btn-secundario"><i class="fas fa-plus"></i> Agregar Horario</button>
+                    <button id="guardarGrupo" class="btn-primario"><i class="fas fa-save"></i> Guardar Grupo</button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-list"></i> Mis Grupos</h3>
+                    <div id="lista-grupos"></div>
+                </div>
+            </div>
+            
+            <!-- COLUMNA DERECHA -->
+            <div class="columna">
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Configuración</h3>
+                    
+                    <div class="grupo-filtro">
+                        <label>📌 Materias prioritarias:</label>
+                        <div id="prioritarias-lista" class="checkbox-lista"></div>
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <label>⭐ Profesores favoritos:</label>
+                        <input type="text" id="profesoresFavoritos" placeholder="Ej: Cruz Ramos, Garcia Ruiz" class="input">
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <label>⚠️ Profesores que no me gustan:</label>
+                        <input type="text" id="profesoresNoGustan" placeholder="Ej: Velazquez Lopez" class="input">
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <label>🕐 Turno:</label>
+                        <select id="turno" class="select">
+                            <option value="mixto">Mixto (cualquier hora)</option>
+                            <option value="matutino">Matutino (antes de 14:00)</option>
+                            <option value="vespertino">Vespertino (desde 14:00)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <label>🎯 Prioridad:</label>
+                        <div class="checkbox-linea">
+                            <label><input type="checkbox" class="prioridad" value="materias"> 📊 Más materias</label>
+                            <label><input type="checkbox" class="prioridad" value="compacto"> ⏱ Horario compacto</label>
+                            <label><input type="checkbox" class="prioridad" value="diasLibres"> 📅 Más días libres</label>
+                        </div>
+                    </div>
+                    
+                    <button id="generarHorario" class="btn-generar"><i class="fas fa-magic"></i> Generar Horario con IA</button>
+                </div>
+                
+                <div class="card ia-card">
+                    <h3><i class="fas fa-chart-line"></i> 🧠 Análisis IA de Profesores</h3>
+                    <div id="ia-recomendaciones">
+                        <p class="texto-muted">📋 Agrega grupos para ver recomendaciones IA.</p>
+                    </div>
+                </div>
+                
+                <div class="card" id="resultado-card" style="display:none;">
+                    <h3><i class="fas fa-table"></i> Horario Generado</h3>
+                    <div id="tabla-horario"></div>
+                    <button id="descargarImagen" class="btn-imagen"><i class="fas fa-camera"></i> Descargar como Imagen</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOTÓN LINKEDIN GIGANTE -->
+        <div class="linkedin-gigante">
+            <div class="linkedin-contenido">
+                <i class="fab fa-linkedin"></i>
+                <h2>🤝 ¿TE AYUDÓ ESTA IA?</h2>
+                <p>Un clic en mi perfil me motiva a seguir creando herramientas gratuitas</p>
+                <a href="https://www.linkedin.com/in/aram-elias-rivera-buenrostro-4a464112a/" target="_blank" class="btn-linkedin">
+                    🔗 CONÉCTAME EN LINKEDIN 🔗
+                </a>
+                <p class="linkedin-pequeno">"Cada conexión es un voto para más proyectos con IA"</p>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>Herramienta gratuita - Creada con TensorFlow.js</p>
+        </footer>
+    </div>
+    
+    <script src="js/localStorage.js"></script>
+    <script src="js/ia-profesores.js"></script>
+    <script src="js/horario.js"></script>
+    <script src="js/imagen.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <script>
+        console.log("✅ Todos los scripts cargados correctamente");
+    </script>
+</body>
+</html>

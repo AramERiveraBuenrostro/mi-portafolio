@@ -1,0 +1,440 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.contenedor {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* ========== COLUMNAS ========== */
+.principal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+    .principal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.columna {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ========== TARJETAS ========== */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #667eea;
+    display: inline-block;
+}
+
+.card h4 {
+    color: #555;
+    margin: 15px 0 10px 0;
+    font-size: 14px;
+}
+
+/* ========== FORMULARIOS ========== */
+.form-grupo {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+    .form-grupo {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+/* ========== HORARIOS ========== */
+#horarios-lista {
+    margin-bottom: 15px;
+}
+
+.horario-fila {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr 40px;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    .horario-fila {
+        grid-template-columns: 1fr 1fr 1fr 40px;
+        gap: 8px;
+    }
+}
+
+.select-dia {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: white;
+}
+
+.hora-inicio, .hora-fin {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+}
+
+.btn-eliminar-horario {
+    background: #fc8181;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-eliminar-horario:hover:not(:disabled) {
+    background: #f56565;
+    transform: scale(1.05);
+}
+
+.btn-eliminar-horario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========== BOTONES ========== */
+.btn-primario, .btn-secundario, .btn-generar, .btn-imagen {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+    margin-top: 10px;
+}
+
+.btn-primario {
+    background: #667eea;
+    color: white;
+    width: 100%;
+}
+
+.btn-primario:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-secundario:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.btn-generar {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    padding: 15px;
+}
+
+.btn-generar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+}
+
+.btn-imagen {
+    background: #ed8936;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-imagen:hover {
+    background: #dd6b20;
+    transform: translateY(-2px);
+}
+
+/* ========== FILTROS Y CONFIGURACIÓN ========== */
+.grupo-filtro {
+    margin-bottom: 20px;
+}
+
+.grupo-filtro label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #444;
+    font-size: 14px;
+}
+
+.select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+}
+
+.checkbox-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.checkbox-lista label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.checkbox-linea {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.checkbox-linea label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* ========== LISTA DE GRUPOS ========== */
+#lista-grupos {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.item-grupo {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #667eea;
+}
+
+.item-grupo-info {
+    flex: 1;
+}
+
+.item-grupo-info strong {
+    color: #667eea;
+    font-size: 16px;
+}
+
+.item-grupo-info small {
+    color: #666;
+    font-size: 12px;
+}
+
+.btn-eliminar {
+    background: #fc8181;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-eliminar:hover {
+    background: #f56565;
+    transform: scale(1.02);
+}
+
+/* ========== IA RECOMENDACIONES ========== */
+.ia-card {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede4ff 100%);
+}
+
+.recomendacion-buena {
+    background: #e6fffa;
+    color: #2f855a;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 4px solid #48bb78;
+}
+
+.recomendacion-mala {
+    background: #fff5f5;
+    color: #c53030;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 4px solid #fc8181;
+}
+
+.recomendacion-neutral {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4299e1;
+}
+
+.texto-muted {
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ========== TABLA DE HORARIO ========== */
+.tabla-horario {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.tabla-horario th {
+    background: #667eea;
+    color: white;
+    padding: 10px;
+    border: 1px solid #5a67d8;
+}
+
+.tabla-horario td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+    background: white;
+}
+
+/* ========== BOTÓN LINKEDIN GIGANTE ========== */
+.linkedin-gigante {
+    background: linear-gradient(135deg, #0a66c2, #004182);
+    border-radius: 30px;
+    margin: 40px 0;
+    padding: 50px 30px;
+    text-align: center;
+    color: white;
+}
+
+.linkedin-contenido i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.linkedin-contenido h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.linkedin-contenido p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    opacity: 0.95;
+}
+
+.btn-linkedin {
+    display: inline-block;
+    background: white;
+    color: #0a66c2;
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.btn-linkedin:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.linkedin-pequeno {
+    font-size: 0.85rem !important;
+    opacity: 0.8 !important;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* ========== UTILIDADES ========== */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
